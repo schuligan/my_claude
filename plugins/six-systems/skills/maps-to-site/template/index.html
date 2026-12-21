@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{LANG_CODE}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{BUSINESS_NAME}} | {{CATEGORY}} in {{CITY}}</title>
+  <meta name="description" content="{{ONE_SENTENCE_DESCRIPTION}}">
+  <style>
+    :root {
+      --brand: {{BRAND_COLOUR}}; /* must have 4.5:1 contrast against white and against the light grey below */
+      --ink: #1a1a1a;
+      --muted: #555555;
+      --paper: #ffffff;
+      --soft: #f4f4f2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 1.0625rem; }
+    a { color: var(--brand); }
+    a:focus-visible, .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { background: var(--brand); color: #ffffff; padding: 3rem 0; }
+    header h1 { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; }
+    header p { margin: 0 0 1.5rem; font-size: 1.15rem; max-width: 40rem; }
+    .button { display: inline-block; background: #ffffff; color: var(--ink); padding: 0.85rem 1.4rem; border-radius: 0.5rem; text-decoration: none; font-weight: 700; margin: 0 0.5rem 0.5rem 0; }
+    section { padding: 2.5rem 0; }
+    section:nth-of-type(even) { background: var(--soft); }
+    h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+    ul.services { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    ul.services li { background: var(--paper); border: 1px solid #dddddd; border-radius: 0.5rem; padding: 1rem; }
+    ul.services .price { color: var(--muted); display: block; }
+    .photos { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .photos img { width: 100%; height: 14rem; object-fit: cover; border-radius: 0.5rem; display: block; }
+    table.hours { border-collapse: collapse; width: 100%; max-width: 26rem; }
+    table.hours th, table.hours td { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid #dddddd; font-weight: 400; }
+    table.hours th { font-weight: 700; }
+    table.hours caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+    address { font-style: normal; }
+    footer { padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>{{BUSINESS_NAME}}</h1>
+      <p>{{ONE_SENTENCE_DESCRIPTION}}</p>
+      <!-- Keep only the contact buttons the owner asked for. -->
+      <a class="button" href="tel:{{PHONE_DIGITS}}">Call {{PHONE_DISPLAY}}</a>
+      <a class="button" href="{{WHATSAPP_OR_EMAIL_LINK}}">{{WHATSAPP_OR_EMAIL_LABEL}}</a>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About us</h2>
+        <p>{{ABOUT_TEXT_FROM_OWNER}}</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">{{SERVICES_HEADING}}</h2>
+        <ul class="services">
+          <!-- Repeat one <li> per service. Leave the price line out if the owner gave no price. -->
+          <li><strong>{{SERVICE_NAME}}</strong><span class="price">{{SERVICE_PRICE}}</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Delete this whole section if the owner gave no photos. Use only the owner's own photos. -->
+    <section aria-labelledby="photos-title">
+      <div class="wrap">
+        <h2 id="photos-title">Photos</h2>
+        <div class="photos">
+          <img src="images/{{PHOTO_FILE}}" alt="{{PHOTO_DESCRIPTION_FROM_OWNER}}" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 id="visit-title">Hours and location</h2>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <!-- Repeat one row per day, exactly as the owner confirmed. -->
+            <tr><th scope="row">{{DAY}}</th><td>{{HOURS}}</td></tr>
+          </tbody>
+        </table>
+        <address>
+          <p>{{STREET_ADDRESS}}<br>{{CITY_REGION_POSTCODE}}</p>
+          <p><a href="{{GOOGLE_MAPS_LINK}}">Find us on Google Maps</a></p>
+          <p>Phone: <a href="tel:{{PHONE_DIGITS}}">{{PHONE_DISPLAY}}</a></p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; {{YEAR}} {{BUSINESS_NAME}}</p>
+    </div>
+  </footer>
+</body>
+</html>

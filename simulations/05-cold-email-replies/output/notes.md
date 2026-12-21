@@ -1,0 +1,11 @@
+# Notes
+- Bounce (r9) fits no unsubscribe rule; I put it under no draft and suggested removing the address. The skill says "note it" but not whether to stop emailing a bounced address.
+- r8 (Jean) is an unsubscribe plus a legal complaint threat. Skill has no category for complaints; I unsubscribed and added a flag under Needs you now, though that section is worded only for unsubscribes.
+- "Not now" (Dave): skill allows draft or no draft; I chose a one-line draft. Choice is unguided.
+- Lucy: "next week" resolved to 29-30 Dec relative to 21 Dec; I left the exact times to the owner as calendar is unavailable. Placeholder left for owner to confirm dates.
+- Tom: no prices known, so a placeholder; I stated "I quote after a call" from owner-facts.
+- Draft signature "Sam / Northline Bookkeeping" is my assumption; the skill gives no sign-off or required unsubscribe footer rule for replies.
+- Skill says to report "done / waiting for approval" for unsubscribes; I used "Done" per scenario.
+- Report has no stated place for follow-up notes (e.g. Hannah's return date); I added them inline.
+- The skill does not say how to treat a suspicious sender who also should be stopped from email (not unsubscribed; no action taken).
+- Report "name" for the bounce has no person; I used the sender name.

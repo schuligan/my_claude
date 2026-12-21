@@ -1,0 +1,2 @@
+netlify --version
+netlify deploy --dir site

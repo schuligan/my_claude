@@ -1,0 +1,26 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Structure, safety-rule, secret-scan and ad-search tests
+        run: npm test
+      - name: Official plugin validation
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          claude plugin validate .
+          claude plugin validate ./plugins/six-systems
