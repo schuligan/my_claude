@@ -1,0 +1,16 @@
+# Secrets and local settings. Never commit these.
+.env
+.env.*
+meta-token.txt
+*.pem
+
+# Netlify writes its link to your site here.
+.netlify
+
+# Sites and drafts that the skills generate while you work.
+site/
+node_modules/
+.DS_Store
+
+# The simulated website run is kept as evidence
+!simulations/**/site/
