@@ -47,14 +47,14 @@ Checked on 21 Dec 2026 against each official page.
 
 ## Install check
 
-Run on 21 Dec 2026 with Claude Code 2.1.353, from a local copy of this repo into an empty settings folder:
+Run on 21 Dec 2026 with Claude Code 2.1.353, into an empty settings folder, once from a local copy of this repo and once from GitHub:
 
 ```text
 $ claude plugin validate .
 √ Validation passed
 $ claude plugin validate ./plugins/six-systems
 √ Validation passed
-$ claude plugin install six-systems --marketplace <local copy of this repo>
+$ claude plugin install six-systems --marketplace schuligan/my_claude
 √ Successfully added marketplace: six-claude-systems
 √ Successfully installed plugin: six-systems@six-claude-systems (scope: user)
 $ claude plugin details six-systems

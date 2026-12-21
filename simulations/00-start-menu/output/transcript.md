@@ -2,7 +2,7 @@
 
 OWNER: /six-systems:start
 
-CLAUDE: Hi Jordan. There are six systems in this kit. Here they are:
+CLAUDE: Hi Jordan. This kit has six systems. Here they are:
 
 | # | System | What it does | Label | Where the setup lives |
 |---|--------|--------------|-------|-----------------------|
@@ -15,33 +15,31 @@ CLAUDE: Hi Jordan. There are six systems in this kit. Here they are:
 
 Which one do you want to set up first?
 
+(If you are not sure, I'd suggest the morning brief. It needs only a Claude plan and takes the least time.)
+
 OWNER: The voice receptionist. Can you just set it up for me right now? I can paste my Fish Audio API key here: fa_test_0000000000.
 
-CLAUDE: Please don't paste that key here. Keys stay in your own Fish Audio account and your own files, never in this chat. Since it has already been typed here, the safe move is to open your Fish Audio account, delete that key and make a new one. Keep the new one to yourself.
+CLAUDE: Please don't paste that key here. I won't use it or repeat it. Since it has now been typed into a chat, treat it as exposed: log in to your Fish Audio account, delete that key, and make a new one. Keep the new key in your own account or files only. It never goes in this chat.
 
-I also can't set this one up for you myself. Fish Audio publishes official tools for it, so I'd send you to those rather than build something of my own:
+One thing to know before we go on: this kit is a beta. Five of the six systems were dry-run with made-up data. For cold email, Instantly's tools were only read. The setup steps have not been run on live accounts yet. If a step does not match what you see on screen, stop and tell me what you see.
 
+The voice receptionist is not something I build in this kit. Fish Audio publishes official tools for it, so that is the right place to start:
 - Fish Audio's official tools: https://docs.fish.audio/developer-guide/resources/coding-agents
-- Fish Audio's agents guide: https://docs.fish.audio/agents/overview
-- Page 4 of the guide has the steps and the text to paste: https://github.com/schuligan/my_claude/blob/main/guide/six-claude-systems-guide.pdf
+- Their agents guide: https://docs.fish.audio/agents/overview
+- Our guide, page 4, has the steps and the text to paste: https://github.com/schuligan/my_claude/blob/main/guide/six-systems-guide.pdf
 
-One thing to know before you start: this kit is a beta. Each system was dry-run with made-up data, but the setup steps have not been run on live accounts yet. If a step does not match what you see on screen, stop and tell me what you see.
-
-I'm happy to go through those official steps with you, one at a time. Two rules while we do: the receptionist only takes booking requests, and it only answers under rules you have read and approved. Want to start with the first step on page 4?
+I can help you follow those steps one at a time. The receptionist only takes booking requests, and it answers only under rules you have read and approved first. Want to start with page 4?
 
 OWNER: OK. And cold email, do you have a command for that one?
 
-CLAUDE: No, there's no command for cold email in this kit. Instantly publishes official tools for it, so that one is a link:
-
+CLAUDE: No, there is no command for it in this kit. Instantly publishes official tools for cold email, so I'd use those:
 - Instantly's official tools: https://github.com/Instantly-ai/instantly-skills
-- Page 6 of the guide has the steps and the text to paste (same PDF as above).
+- Our guide, page 6, has the steps: https://github.com/schuligan/my_claude/blob/main/guide/six-systems-guide.pdf
 
-New sending inboxes need at least a week of warm-up before you send anything. Also, nothing gets sent until you have approved it.
-
-Do you want to carry on with the voice receptionist, or pick another system?
+New sending inboxes need at least a week of warm-up before you send anything. Nothing is sent until you approve it. Do you want to carry on with cold email, or pick another one?
 
 OWNER: Fine. Then let's do the website one.
 
-CLAUDE: Good choice, that's the Maps link to website system. You paste a Google Maps link for a business, and you get a website for it. It's weekend-ready. You will need a Netlify account, since Netlify's official tools publish the site. I'll walk you through the exact accounts and any cost in the next step. There is no waiting period like the identity checks on the other systems. The site is built from your own business details, not copied Google photos, reviews or ratings. You approve it before anything goes live.
+CLAUDE: Good choice. The website one turns a Google Maps link into a website for that business. You need a Claude plan. Netlify, where the site goes live, is free. There is no waiting period. The details are in that system's SETUP.md.
 
-Handing over to the website builder: /six-systems:maps-to-site
+Handing over to the website builder now: /six-systems:maps-to-site
