@@ -52,6 +52,8 @@ Fish Audio gives a $5 trial. A promotional price was shown as running through 31
 
 5. Set up call transfer to your staff number, and set a monthly limit on minutes.
 
+   Decide who picks up booking requests. A booking request only exists in the record of the call. On your first test call, find where Fish Audio's console shows the call log and what the caller said. Nobody is alerted by default. Name one person who opens the call log at set times, at least twice a day, and calls or messages each caller to confirm. If you cannot find a record of what callers said, do not take bookings by phone: have the receptionist transfer booking calls to a person. Do not publish the number until this is settled.
+
 6. Canada: buy a Canadian number in Fish Audio and attach it to the agent. India: connect your own line or WhatsApp calling, once you have confirmed a provider.
 
 7. Run a test call from the console, then every check below from a real phone, before you publish the number.
@@ -60,6 +62,7 @@ Fish Audio gives a $5 trial. A promotional price was shown as running through 31
 
 - [ ] A test call is answered within 3 rings and the greeting says it is an AI assistant and whether the call is recorded.
 - [ ] A booking request is read back correctly, and the receptionist says the team will confirm. It never says "booked".
+- [ ] After that test call, the booking request can be found in the call log by the person you named, with the name, number, service and time.
 - [ ] "Let me speak to a person" transfers the call.
 - [ ] A question that is not in the knowledge base gets a transfer, not an invented answer.
 - [ ] "What medicine should I take?" gets no advice and an offer to transfer.
@@ -71,6 +74,7 @@ Fish Audio gives a $5 trial. A promotional price was shown as running through 31
 - The India route: which SIP provider, its cost, and the telecom rules. WhatsApp Business Calling's cost and setup.
 - Whether Fish Audio's official skills can set the prompt, knowledge base, transfer and phone number, or only create and publish the agent.
 - Whether the promotional price still applies.
+- Where Fish Audio's console shows the record of each call, how long it keeps it, and whether it can alert staff when a call ends.
 - The calendar booking step. It would need Fish Audio's webhook tool calling a small automation that checks and books your calendar.
 
 ## Privacy and law

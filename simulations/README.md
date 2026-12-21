@@ -29,7 +29,7 @@ The start menu (`/six-systems:start`) was not dry-run. It only shows a table and
 
 The first round found no failed check, but it found gaps, and each one was fixed and pinned by a test in `tests/structure.test.mjs`. Examples: the WhatsApp rules had no slot for the owner's never-discuss list, the handoff signal was worded loosely, a person in danger was sent only to the front desk, and the website skill did not say how to fix a colour that is too light to read.
 
-The WhatsApp and voice runs were repeated on the fixed rules, and those are the outputs kept here. The other runs were made before the small wording fixes listed in their `result.md` and were not repeated.
+The WhatsApp and voice runs were repeated on the fixed rules, and those are the outputs kept here. The WhatsApp run was repeated once more after a review of the first release found that a finished booking request did not alert staff. The other runs were made before the small wording fixes listed in their `result.md` and were not repeated.
 
 ## Install check
 

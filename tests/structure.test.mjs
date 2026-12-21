@@ -243,3 +243,23 @@ test('the Google key is typed in the terminal, never given to the assistant', ()
   assert.match(setup, /terminal, not (in|into) the chat/i);
   assert.doesNotMatch(read(SKILLS, 'maps-to-site', 'SKILL.md'), /private draft/i, 'a draft link is not private');
 });
+
+// --- Change 002. Found by an automated review of the first release: a finished
+// booking request told the customer "passed to the team" without alerting anyone.
+
+test('a finished WhatsApp booking request alerts staff', () => {
+  const wa = read(SKILLS, 'whatsapp-agent', 'SKILL.md');
+  const booking = wa.slice(wa.indexOf('   BOOKING'), wa.indexOf('   HANDING OFF TO A PERSON'));
+  assert.match(booking, /HANDOFF alone on the first line/, 'the booking rule must use the HANDOFF line so staff are alerted');
+  const checks = section(read(SKILLS, 'whatsapp-agent', 'SETUP.md'), 'Pass/fail checks');
+  assert.match(checks, /booking request[^\n]*staff (task|notification)/i, 'the checklist must test that a booking request reaches staff');
+});
+
+test('a phone booking request has a named person who picks it up', () => {
+  const voice = read(SKILLS, 'voice-receptionist', 'SKILL.md');
+  assert.match(voice, /Who reads the booking requests/i, 'the interview must ask who picks up booking requests');
+  assert.doesNotMatch(voice, /I have passed your request to the team/, 'the receptionist must not claim a handover that nothing performs');
+  const setup = read(SKILLS, 'voice-receptionist', 'SETUP.md');
+  assert.match(section(setup, 'Steps'), /booking requests[\s\S]*call (log|history)/i, 'setup must say where booking requests are found');
+  assert.match(section(setup, 'Pass/fail checks'), /booking request[^\n]*found/i);
+});

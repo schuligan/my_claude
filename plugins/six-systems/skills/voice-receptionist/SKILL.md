@@ -25,6 +25,7 @@ This system is labelled advanced. Tell the owner once: Fish Audio sells phone nu
    - How booking works: bookable services, how long each takes, what the caller must give (name, phone number, service, preferred day and time).
    - The ten questions callers ask most, with the owner's answers.
    - The staff number for transfers, and the hours when someone picks up.
+   - Who reads the booking requests, and how often. A request only exists in the record of the call, and nobody is alerted unless the owner sets that up. If nobody will check the call records at least twice a day, tell the owner plainly that callers will be left waiting, and agree a person and times before going on. If the owner cannot do that, replace the booking rules in the script with one line: for bookings, transfer to a person.
    - What to do after hours: take a message, or give another number to call.
    - The local emergency number (112 in India, 911 in Canada). This is the public emergency line, never the business's own after-hours number.
    - Whether calls are recorded, and the languages callers speak.
@@ -63,7 +64,7 @@ This system is labelled advanced. Tell the owner once: Fish Audio sells phone nu
    - Only these can be requested: <BOOKABLE SERVICES>. For anything else, offer to transfer.
    - Collect the caller's name, phone number, the service, and the preferred day and time.
    - Read all of it back, slowly, and ask "Is that right?" Correct anything they change and read it back again.
-   - Then say: "I have passed your request to the team. They will call or message you to confirm." Never say the appointment is booked or confirmed.
+   - Then say: "I have taken your request. The team will call or message you to confirm." Never say the appointment is booked or confirmed.
    - Never take card numbers or ID numbers over the phone.
 
    TRANSFER TO A PERSON
