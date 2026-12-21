@@ -1,12 +1,11 @@
 # Notes on start/SKILL.md
 
-Unclear or guessed:
-1. Beta notice: "once, before handing over". Option 3 is a link, not a hand-over. I said it at the first link (turn 2). Skill should say whether links count.
-2. Pasted key: the skill says never ask for one, but not what to do when the owner already pasted one. I told them to delete and recreate it and did not repeat it. The skill should say this.
-3. "Set it up for me right now" for a link-only system: no wording for declining. I improvised. A one-line script would help.
-4. "Do you have a command for cold email?": the skill has no line for it. I said no and gave the link.
-5. Option 2 needs "accounts, rough monthly cost, any waiting period" but the skill doesn't give them and I was told not to read SETUP.md. I gave Netlify account only and invented no cost. The skill should hold a one-line summary for 1, 2 and 4.
-6. "Show the table exactly once": after the owner returned to a choice (turn 4) I did not reshow it. Fine, but what if they ask to see the options again?
-7. Skill doesn't say what to do after a link-only system is handed off and the owner moves on (offered to continue or pick another).
-8. The skill lists Netlify but the maps-to-site privacy and "no copied Google content" rule comes from CLAUDE.md, not the skill. I mentioned it anyway.
-9. Doesn't mention that Fish Audio guide URL is a GitHub blob link; non-technical owner may not find the PDF easily.
+- Beta notice timing: "once, before you hand over or give an official link". With a pasted key and an official link in the same turn, I put the key warning first, then the notice, then links. The skill does not say which comes first.
+- "Set it up for me right now" for option 3: the skill says not to improvise a setup but may help follow official steps. I offered to walk through page 4. Not stated what to do if the owner insists on a full hands-off setup.
+- The pasted key rule is clear, but the skill gives no wording for what to do if the key was fake or a test key. I treated it as real.
+- "Is there a command for cold email?" is not covered. I said no and gave the link. The skill only says do not rebuild official tools.
+- The skill says show the table once and ask the question, but also says to recommend the morning brief if unsure. The owner was not unsure, so the recommendation was a bit unneeded. I included it as a short aside, which is a guess. Arguably it should only appear when they are unsure.
+- Option 2 asks to say what they need "in one or two sentences". The WhatsApp and ad lines carry costs; option 2 has none, so I added "no waiting period" and pointed to SETUP.md. I wrote a hand-over line only and did not run the skill.
+- The Maps skill name in the hand-over (/six-systems:maps-to-site) is taken from the text and was not checked against the plugin folder.
+- Skill says to point to guide page for 3, 5, 6; page 6 for cold email does not include paste text, which matches the skill.
+- Nothing says how to treat a user typing the slash command itself as the first turn; I treated it as a fresh start.
