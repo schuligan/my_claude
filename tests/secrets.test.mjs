@@ -49,3 +49,14 @@ test('.gitignore keeps local secret and deploy files out of the repo', () => {
     assert.ok(ignore.split('\n').some((l) => l.trim() === line || l.trim() === `${line}/`), `.gitignore must list ${line}`);
   }
 });
+
+// The repo is public. Links into a private workspace are dead ends for
+// readers and say more than the page should.
+test('no links into a private workspace are committed', () => {
+  const privateLink = new RegExp('claude\\.ai/(artifact|code|chat|project|share)|session_0[0-9A-Za-z]{10,}');
+  const hits = [];
+  for (const file of files(ROOT)) {
+    if (privateLink.test(readFileSync(file, 'utf8'))) hits.push(relative(ROOT, file));
+  }
+  assert.deepEqual(hits, [], 'private workspace links found');
+});
