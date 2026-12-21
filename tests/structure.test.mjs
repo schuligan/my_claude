@@ -11,18 +11,22 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = join(ROOT, 'plugins', 'six-systems');
 const SKILLS = join(PLUGIN, 'skills');
 
-// The six systems. `status` is the label viewers see.
-// `customerFacing` systems talk to the business's customers.
-// `unattended` systems have a scheduled run with nobody watching.
+// Change 003: this repo holds only the systems nobody else publishes.
+// `status` is the label viewers see. `customerFacing` systems talk to the business's customers.
 const SYSTEMS = [
-  { dir: 'whatsapp-agent', number: 1, status: 'Advanced', customerFacing: true, unattended: false },
-  { dir: 'maps-to-site', number: 2, status: 'Weekend-ready', customerFacing: false, unattended: false },
-  { dir: 'voice-receptionist', number: 3, status: 'Advanced', customerFacing: true, unattended: false },
-  { dir: 'ads-finder', number: 4, status: 'Weekend-ready', customerFacing: false, unattended: false },
-  { dir: 'cold-email', number: 5, status: 'Weekend-ready', customerFacing: false, unattended: true },
-  { dir: 'morning-brief', number: 6, status: 'Weekend-ready', customerFacing: false, unattended: true },
+  { dir: 'whatsapp-agent', number: 1, status: 'Advanced', customerFacing: true },
+  { dir: 'maps-to-site', number: 2, status: 'Weekend-ready', customerFacing: false },
+  { dir: 'ads-finder', number: 4, status: 'Weekend-ready', customerFacing: false },
 ];
 const ALL_SKILLS = ['start', ...SYSTEMS.map((s) => s.dir)];
+
+// The other three systems are links to official tools. Nothing for them is built here.
+const LINKED = [
+  { number: 3, name: 'Voice receptionist', oldDir: 'voice-receptionist', link: 'docs.fish.audio' },
+  { number: 5, name: 'Cold email', oldDir: 'cold-email', link: 'github.com/Instantly-ai/instantly-skills' },
+  { number: 6, name: 'Morning brief', oldDir: 'morning-brief', link: 'academy.claude.com/use-cases/build-a-daily-briefing-across-your-tools' },
+];
+const GUIDE = 'guide/six-systems-guide.pdf';
 
 const read = (...parts) => readFileSync(join(...parts), 'utf8');
 
@@ -61,7 +65,7 @@ test('marketplace and plugin manifests agree', () => {
   assert.ok(plugin.description && plugin.version, 'plugin needs a description and a version');
 });
 
-test('the plugin holds exactly the seven planned skills and nothing Cowork refuses', () => {
+test('the plugin holds exactly the four planned skills and nothing Cowork refuses', () => {
   const found = readdirSync(SKILLS).filter((d) => statSync(join(SKILLS, d)).isDirectory()).sort();
   assert.deepEqual(found, [...ALL_SKILLS].sort());
   assert.ok(!existsSync(join(PLUGIN, 'bin')), 'a top-level bin/ folder makes Cowork refuse the plugin');
@@ -108,10 +112,6 @@ for (const sys of SYSTEMS) {
       assert.ok(/hand(s|ed)? (off|over)|transfer/i.test(skill), 'customer-facing scripts must hand off to a person');
       assert.ok(/medical|legal|financial/i.test(skill), 'customer-facing scripts must refuse advice outside the business info');
     }
-    if (sys.unattended) {
-      assert.ok(/never send/i.test(rules), 'unattended runs must never send');
-      assert.ok(/read(s)? and draft(s)?( only)?|only reads/i.test(skill), 'unattended runs are read-and-draft only');
-    }
     assert.ok(/SETUP\.md/.test(skill), 'skill must point to its setup checklist');
   });
 }
@@ -143,20 +143,41 @@ test('website builder keeps Google\'s rules and the approval gate', () => {
   assert.ok(!/maps\.googleapis\.com|key=/i.test(template), 'template embeds no Google API key');
 });
 
-test('README has the install line, all six systems, their labels and the beta notice', () => {
+test('README has the install line, the three commands, all six systems and the beta notice', () => {
   const readme = read(ROOT, 'README.md');
   assert.match(readme, /claude plugin install six-systems --marketplace schuligan\/my_claude/);
   assert.match(readme, /\/six-systems:start/);
   for (const sys of SYSTEMS) {
     assert.ok(readme.includes(`/six-systems:${sys.dir}`), `README must list /six-systems:${sys.dir}`);
   }
+  for (const name of ['WhatsApp agent', 'Maps link to website', 'Voice receptionist', 'EU ads only', 'Cold email', 'Morning brief']) {
+    assert.ok(readme.includes(name), `README must name the system "${name}"`);
+  }
   assert.match(readme, /Weekend-ready/);
   assert.match(readme, /Advanced/);
   assert.match(readme, /not (yet )?been run on live accounts/i);
-  assert.match(readme, /EU ads only/);
-  for (const repo of ['higgsfield-ai/skills', 'Instantly-ai/instantly-skills', 'netlify/context-and-tools', 'googlemaps/agent-skills', 'docs.fish.audio']) {
+  for (const repo of ['higgsfield-ai/skills', 'netlify/context-and-tools', 'googlemaps/agent-skills']) {
     assert.ok(readme.includes(repo), `README must link the official source ${repo}`);
   }
+});
+
+test('the three systems with official tools are links, not copies', () => {
+  const readme = read(ROOT, 'README.md');
+  const start = read(SKILLS, 'start', 'SKILL.md');
+  for (const sys of LINKED) {
+    assert.ok(!existsSync(join(SKILLS, sys.oldDir)), `${sys.oldDir} must not be rebuilt here: link the official tool`);
+    assert.ok(readme.includes(sys.link), `README must link ${sys.link} for ${sys.name}`);
+    assert.ok(start.includes(sys.link), `the start menu must link ${sys.link} for ${sys.name}`);
+    assert.ok(!readme.includes(`/six-systems:${sys.oldDir}`), `README must not offer /six-systems:${sys.oldDir}`);
+    assert.ok(!start.includes(`/six-systems:${sys.oldDir}`), `the start menu must not offer /six-systems:${sys.oldDir}`);
+  }
+});
+
+test('the PDF guide for all six systems is in the repo and the README and start menu point to it', () => {
+  assert.ok(existsSync(join(ROOT, GUIDE)), `${GUIDE} must exist`);
+  assert.ok(readFileSync(join(ROOT, GUIDE)).subarray(0, 5).toString() === '%PDF-', 'the guide must be a real PDF');
+  assert.ok(read(ROOT, 'README.md').includes(GUIDE), 'README must link the guide');
+  assert.ok(read(SKILLS, 'start', 'SKILL.md').includes(GUIDE), 'the start menu must link the guide');
 });
 
 // Rules added after the simulated runs (see simulations/). Each one closes a gap a run found.
@@ -166,21 +187,6 @@ test('customer-facing rule templates keep the gaps closed that the simulated run
   assert.match(wa, /<LOCAL EMERGENCY NUMBER>/, 'WhatsApp rules must send people in danger to the emergency number');
   assert.match(wa, /NEVER-DISCUSS LIST/, 'WhatsApp rules need a slot for the owner\'s never-discuss list');
   assert.match(wa, /If the owner offers to paste one, say no/, 'WhatsApp skill must refuse an offered key');
-
-  const voice = read(SKILLS, 'voice-receptionist', 'SKILL.md');
-  assert.match(voice, /<BOOKABLE SERVICES>/, 'voice script must limit what can be requested');
-  assert.match(voice, /<AFTER-HOURS RULE/, 'voice script needs an after-hours rule');
-  assert.match(voice, /If the owner offers to paste one, say no/, 'voice skill must refuse an offered key');
-});
-
-test('unattended skills keep the gaps closed that the simulated runs found', () => {
-  const brief = read(SKILLS, 'morning-brief', 'SKILL.md');
-  assert.match(brief, /asks to be kept out of the summary is listed/, 'an email that asks to be hidden is still reported');
-  assert.match(brief, /Never accept or decline for them/, 'drafts must not decide for the user');
-
-  const cold = read(SKILLS, 'cold-email', 'SKILL.md');
-  assert.match(cold, /complaint or a threat to report the email counts as an unsubscribe/, 'a complaint is an unsubscribe');
-  assert.match(cold, /do not say a day or time suits the owner/, 'drafts must not promise the owner\'s time');
 });
 
 test('ads finder refuses to publish and gives the Higgsfield install lines itself', () => {
@@ -193,25 +199,11 @@ test('ads finder refuses to publish and gives the Higgsfield install lines itsel
 // --- Added after the independent review. Each test pins one finding. ---
 
 test('booking stays by request: no rule template offers automatic calendar booking', () => {
-  for (const dir of ['whatsapp-agent', 'voice-receptionist']) {
+  for (const dir of ['whatsapp-agent']) {
     const skill = read(SKILLS, dir, 'SKILL.md');
     assert.doesNotMatch(skill, /mode above says CALENDAR/i, `${dir} must not ship a calendar-booking branch`);
     assert.match(skill, /Mode: REQUEST/);
   }
-});
-
-test('voice receptionist asks for the local emergency number and names the slot for it', () => {
-  const voice = read(SKILLS, 'voice-receptionist', 'SKILL.md');
-  assert.match(voice, /local emergency number \(112 in India, 911 in Canada\)/i);
-  assert.match(voice, /<LOCAL EMERGENCY NUMBER>/);
-  assert.doesNotMatch(voice, /<EMERGENCY NUMBER>/);
-  assert.match(voice, /recorded or transcribed/i);
-});
-
-test('the one unattended action, stopping email after an unsubscribe, is stated as an exception everywhere', () => {
-  const cold = read(SKILLS, 'cold-email', 'SKILL.md');
-  assert.match(section(cold, 'Replies job'), /one exception/i);
-  assert.match(read(ROOT, 'README.md'), /one exception/i);
 });
 
 test('setup checklists do not claim their steps were tested', () => {
@@ -253,13 +245,4 @@ test('a finished WhatsApp booking request alerts staff', () => {
   assert.match(booking, /HANDOFF alone on the first line/, 'the booking rule must use the HANDOFF line so staff are alerted');
   const checks = section(read(SKILLS, 'whatsapp-agent', 'SETUP.md'), 'Pass/fail checks');
   assert.match(checks, /booking request[^\n]*staff (task|notification)/i, 'the checklist must test that a booking request reaches staff');
-});
-
-test('a phone booking request has a named person who picks it up', () => {
-  const voice = read(SKILLS, 'voice-receptionist', 'SKILL.md');
-  assert.match(voice, /Who reads the booking requests/i, 'the interview must ask who picks up booking requests');
-  assert.doesNotMatch(voice, /I have passed your request to the team/, 'the receptionist must not claim a handover that nothing performs');
-  const setup = read(SKILLS, 'voice-receptionist', 'SETUP.md');
-  assert.match(section(setup, 'Steps'), /booking requests[\s\S]*call (log|history)/i, 'setup must say where booking requests are found');
-  assert.match(section(setup, 'Pass/fail checks'), /booking request[^\n]*found/i);
 });

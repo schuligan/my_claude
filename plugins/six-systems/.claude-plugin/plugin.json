@@ -1,7 +1,7 @@
 {
   "name": "six-systems",
-  "description": "Six Claude systems for small businesses: WhatsApp agent, Maps link to website, voice receptionist, ads finder (EU ads only), cold email and a morning brief. Type /six-systems:start to begin.",
-  "version": "0.1.0",
+  "description": "The three of the six Claude systems nobody else publishes: WhatsApp agent, Maps link to website and an ad engine (EU ads only), plus links to the official tools for the other three. Type /six-systems:start to begin.",
+  "version": "0.2.0",
   "author": {
     "name": "schuligan"
   }

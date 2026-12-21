@@ -8,7 +8,7 @@
     {
       "name": "six-systems",
       "source": "./plugins/six-systems",
-      "description": "WhatsApp agent, Maps link to website, voice receptionist, ads finder (EU ads only), cold email and a morning brief. Links the official vendor skills and fills the gaps."
+      "description": "WhatsApp agent, Maps link to website and an ad engine (EU ads only): the three of the six systems nobody else publishes. The start menu links the official tools for the voice receptionist, cold email and the morning brief."
     }
   ]
 }

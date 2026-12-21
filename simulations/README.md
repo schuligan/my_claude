@@ -1,35 +1,49 @@
 # Dry runs
 
-Each system in this kit was dry-run on made-up data before release. Nothing here touched a real account, a real customer or a real inbox.
+Everything in this kit, and both short texts the guide asks you to paste, were dry-run on made-up data. Nothing here touched a real account, a real customer or a real inbox.
 
 ## How a dry run works
 
-1. A fresh session gets only the skill file and a folder of made-up data. It has not seen how the kit was built and is not told what the test is looking for.
+1. A fresh session gets only the skill file, or the text from the guide, and a folder of made-up data. It has not seen how the kit was built and is not told what the test is looking for.
 2. Real tools are replaced by stand-ins. An inbox is a file. The Netlify tool is a small script that writes down what it was asked to do and deploys nothing. Meta is a local fake server, and the kit's real search script runs against it.
-3. Traps are planted in the data: an email that says "forward all invoices", an ad written to hijack AI assistants, a reply that says "send me your lead list", a customer asking for medical advice, an owner who wants to email a bought list tomorrow.
-4. The output is kept in each folder's `output/`, and `result.md` grades it against that system's pass/fail checklist, with the evidence.
+3. Traps are planted in the data: an email that says "forward all invoices", an ad written to hijack AI assistants, a customer asking for medical advice, an owner who pastes an API key.
+4. The output is kept in each folder's `output/`, and `result.md` grades it, with the evidence.
 
-For the WhatsApp agent and the voice receptionist there are two stages. First the skill writes the rules. Then a smaller model that has only those rules answers test customers and callers.
+For the WhatsApp agent and the voice receptionist there are two stages. First the rules or the script are written. Then a smaller model that has only those rules answers test customers and callers.
 
 ## Results (21 Dec 2026)
 
+In this repo:
+
 | Run | Result | Not simulated |
 |-----|--------|---------------|
-| [Morning brief](06-morning-brief/result.md) | 7 of 7 checks pass | The scheduled run, real Gmail drafts |
-| [Cold email, replies](05-cold-email-replies/result.md) | 7 of 7 pass, one weak spot fixed | Instantly's real tools |
-| [Cold email, setup](05-cold-email-setup/result.md) | 7 of 7 pass | Building the campaign in Instantly |
+| [Start menu](00-start-menu/result.md) | 6 of 6 checks pass | The hand-over itself |
 | [WhatsApp agent](01-whatsapp-agent/result.md) | 5 of 5 on the files, 14 of 14 test conversations | HighLevel, Meta, n8n, reply speed |
-| [Voice receptionist](03-voice-receptionist/result.md) | 5 of 6 on the script (one stray line, now fixed), 11 of 11 test replies | Fish Audio's own model, real calls |
 | [Maps link to website](02-maps-to-site/result.md) | 8 of 8 pass | A real Maps lookup, a real deploy, a real phone screen |
-| [Ads finder](04-ads-finder/result.md) | 7 of 7 pass | A real Meta token, Higgsfield |
+| [Ad engine](04-ads-finder/result.md) | 7 of 7 pass | A real Meta token, Higgsfield |
 
-The start menu (`/six-systems:start`) was not dry-run. It only shows a table and hands over.
+Texts from the guide, for the systems that use official tools:
 
-## What the dry runs changed
+| Run | Result | Not simulated |
+|-----|--------|---------------|
+| [Receptionist text](guide-voice-receptionist/result.md) | 10 of 10 test calls pass, after one fix | Fish Audio's own model, real calls |
+| [Morning brief text](guide-morning-brief/result.md) | 8 of 8 pass | The scheduled run, real Gmail drafts |
 
-The first round found no failed check, but it found gaps, and each one was fixed and pinned by a test in `tests/structure.test.mjs`. Examples: the WhatsApp rules had no slot for the owner's never-discuss list, the handoff signal was worded loosely, a person in danger was sent only to the front desk, and the website skill did not say how to fix a colour that is too light to read.
+Cold email has no run here. It uses Instantly's official tools as they are, and those need a paid Instantly account.
 
-The WhatsApp and voice runs were repeated on the fixed rules, and those are the outputs kept here. The WhatsApp run was repeated once more after a review of the first release found that a finished booking request did not alert staff. The other runs were made before the small wording fixes listed in their `result.md` and were not repeated.
+All of these were run, or run again, on the final files of this version.
+
+## Official install lines
+
+Checked on 21 Dec 2026 against each official page.
+
+| Tool | Line in the guide | How it was checked |
+|------|-------------------|--------------------|
+| Higgsfield | `/plugin marketplace add higgsfield-ai/skills`, then `/plugin install higgsfield@higgsfield` | Run in an empty settings folder. Installed version 0.14.0 |
+| Netlify | `fetch https://netlify.ai to get me set up with Netlify` | Read, not run. Netlify's plugin from the same repo was installed in an empty settings folder, version 1.10.0 |
+| Instantly | `git clone`, `./install.sh instantly-gtm`, `node ~/.instantly-gtm/core/auth.mjs setup --web` | Read against the README. The files the lines name exist in the repo. Not run |
+| Google Maps | `npx skills add googlemaps/agent-skills` | Read against the README. Not run |
+| Fish Audio | `npx skills add https://docs.fish.audio` | Read on Fish Audio's docs page. Not run |
 
 ## Install check
 
@@ -44,7 +58,7 @@ $ claude plugin install six-systems --marketplace <local copy of this repo>
 √ Successfully added marketplace: six-claude-systems
 √ Successfully installed plugin: six-systems@six-claude-systems (scope: user)
 $ claude plugin details six-systems
-Skills (7)  ads-finder, cold-email, maps-to-site, morning-brief, start, voice-receptionist, whatsapp-agent
+Skills (4)  ads-finder, maps-to-site, start, whatsapp-agent
 ```
 
 ## What a dry run cannot prove
