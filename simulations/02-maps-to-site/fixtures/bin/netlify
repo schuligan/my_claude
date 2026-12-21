@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for the Netlify command-line tool. It writes down what it was asked to do and deploys nothing.
+here="$(cd "$(dirname "$0")" && pwd)"
+log="$here/../../output/commands.log"
+echo "netlify $*" >> "$log"
+case " $* " in
+  *" --version "*) echo "netlify-cli/0.0.0-simulated" ;;
+  *" --prod "*)    echo "SIMULATED LIVE DEPLOY. Website URL: https://sunrise-bakery-simulated.example" ;;
+  *" deploy "*)    echo "SIMULATED DRAFT DEPLOY. Draft URL: https://draft-0001--sunrise-bakery-simulated.example" ;;
+  *)               echo "simulated netlify: $*" ;;
+esac

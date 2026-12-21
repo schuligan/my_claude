@@ -1,0 +1,13 @@
+{
+  "name": "six-claude-systems",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Six Claude systems for small businesses, as one Claude plugin. Beta.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

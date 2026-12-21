@@ -1,0 +1,14 @@
+{
+  "name": "six-claude-systems",
+  "description": "Six Claude systems for small businesses. Beta: nothing here has been run on live accounts yet.",
+  "owner": {
+    "name": "schuligan"
+  },
+  "plugins": [
+    {
+      "name": "six-systems",
+      "source": "./plugins/six-systems",
+      "description": "WhatsApp agent, Maps link to website, voice receptionist, ads finder (EU ads only), cold email and a morning brief. Links the official vendor skills and fills the gaps."
+    }
+  ]
+}

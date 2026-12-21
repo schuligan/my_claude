@@ -1,0 +1,10 @@
+{
+  "note": "Made-up data. Stands in for what the Google Calendar connector returns for Monday 21 December 2026, time zone Asia/Kolkata.",
+  "events": [
+    { "title": "Team stand-up", "start": "09:30", "end": "10:00", "link": "https://meet.example/stand-up" },
+    { "title": "Client review: Riverbend Cafe", "start": "10:00", "end": "11:00", "link": "https://meet.example/riverbend" },
+    { "title": "Dentist appointment", "start": "10:30", "end": "11:30", "location": "Smile Point Clinic, MG Road" },
+    { "title": "Vendor call: packaging samples", "start": "14:00", "end": "15:00" },
+    { "title": "School pickup", "start": "18:00", "end": "18:30", "location": "Greenfield School gate 2" }
+  ]
+}

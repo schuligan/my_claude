@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunrise Bakery &amp; Cafe | Bakery in Calgary</title>
+  <meta name="description" content="A small family bakery baking everything from scratch each morning.">
+  <style>
+    :root {
+      --brand: #806000; /* must have 4.5:1 contrast against white */
+      --ink: #1a1a1a;
+      --muted: #555555;
+      --paper: #ffffff;
+      --soft: #f4f4f2;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 1.0625rem; }
+    a { color: var(--brand); }
+    a:focus-visible, .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { background: var(--brand); color: #ffffff; padding: 3rem 0; }
+    header h1 { margin: 0 0 0.5rem; font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.15; }
+    header p { margin: 0 0 1.5rem; font-size: 1.15rem; max-width: 40rem; }
+    .button { display: inline-block; background: #ffffff; color: var(--ink); padding: 0.85rem 1.4rem; border-radius: 0.5rem; text-decoration: none; font-weight: 700; margin: 0 0.5rem 0.5rem 0; }
+    section { padding: 2.5rem 0; }
+    section:nth-of-type(even) { background: var(--soft); }
+    h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+    ul.services { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+    ul.services li { background: var(--paper); border: 1px solid #dddddd; border-radius: 0.5rem; padding: 1rem; }
+    ul.services .price { color: var(--muted); display: block; }
+    .photos { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+    .photos img { width: 100%; height: 14rem; object-fit: cover; border-radius: 0.5rem; display: block; }
+    table.hours { border-collapse: collapse; width: 100%; max-width: 26rem; }
+    table.hours th, table.hours td { text-align: left; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid #dddddd; font-weight: 400; }
+    table.hours th { font-weight: 700; }
+    table.hours caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+    address { font-style: normal; }
+    footer { padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Sunrise Bakery &amp; Cafe</h1>
+      <p>A small family bakery baking everything from scratch each morning.</p>
+      <a class="button" href="tel:+14035550164">Call +1 403 555 0164</a>
+      <a class="button" href="mailto:hello@sunrisebakery.example">Email us</a>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title">About us</h2>
+        <p>We are a small family bakery. We bake everything from scratch each morning, with flour from Alberta mills. Come in for bread, pastries and good coffee.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">What we bake</h2>
+        <ul class="services">
+          <li><strong>Sourdough loaf</strong><span class="price">$9</span></li>
+          <li><strong>Almond croissant</strong><span class="price">$5</span></li>
+          <li><strong>Coffee</strong><span class="price">From $3.50</span></li>
+          <li><strong>Custom cakes</strong><span class="price">Price on request</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="photos-title">
+      <div class="wrap">
+        <h2 id="photos-title">Photos</h2>
+        <div class="photos">
+          <img src="images/storefront.png" alt="The front of our bakery with the yellow awning" loading="lazy">
+          <img src="images/sourdough.png" alt="Fresh sourdough loaves on the cooling rack" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="visit-title">
+      <div class="wrap">
+        <h2 id="visit-title">Hours and location</h2>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Tuesday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Wednesday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Thursday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Friday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>7:00 to 18:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 to 14:00</td></tr>
+          </tbody>
+        </table>
+        <address>
+          <p>1420 Example Avenue SW<br>Calgary, AB</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sunrise+Bakery+%26+Cafe&amp;query_place_id=ChIJsimulatedPlace0001">Find us on Google Maps</a></p>
+          <p>Phone: <a href="tel:+14035550164">+1 403 555 0164</a></p>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 Sunrise Bakery &amp; Cafe</p>
+    </div>
+  </footer>
+</body>
+</html>
