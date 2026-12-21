@@ -1,7 +1,6 @@
 # Change 001: first release
 
-Fast lane. One brief, one approval. The full brief with the research is here:
-https://claude.ai/artifact/BCToUTqqybFGAtoWVkUYcZ
+Fast lane. One brief, one approval.
 
 ## Intent
 
