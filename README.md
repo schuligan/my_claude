@@ -4,7 +4,7 @@ These are the six systems from my reel. Where a company already publishes a good
 
 **[Read the guide (PDF)](guide/six-systems-guide.pdf).** One page per system: what you need, what it costs in India and Canada, the steps, and what to check before you go live.
 
-> **This is a beta.** I dry-ran everything on made-up data. The setup steps have not been run on live accounts yet. Use test accounts for your first run, and if a step does not match your screen, stop and say what you see.
+> **This is a beta.** I dry-ran five of the six on made-up data. For cold email I only read Instantly's tools. The setup steps have not been run on live accounts yet. Use test accounts for your first run, and if a step does not match your screen, stop and say what you see.
 
 ## The six systems
 
@@ -47,9 +47,9 @@ I did not rebuild these. The official tools are better kept than anything I woul
 
 - **Voice receptionist.** [Fish Audio's official tools](https://docs.fish.audio/developer-guide/resources/coding-agents) and its [agents guide](https://docs.fish.audio/agents/overview). The guide has the text to paste so Claude writes your receptionist script.
 - **Cold email.** [Instantly-ai/instantly-skills](https://github.com/Instantly-ai/instantly-skills). The guide has the inbox checklist and the rules for Canada and India.
-- **Morning brief.** The Gmail and Google Calendar connectors that are built into Claude, and [this daily briefing walkthrough](https://academy.claude.com/use-cases/build-a-daily-briefing-across-your-tools). The guide has the text to paste and schedule.
+- **Morning brief.** The Gmail and Google Calendar connectors that are built into Claude (a connector is the switch that lets Claude read your inbox or calendar), and [this daily briefing walkthrough](https://academy.claude.com/use-cases/build-a-daily-briefing-across-your-tools). The guide has the text to paste and schedule.
 
-For the website I also point you to [googlemaps/agent-skills](https://github.com/googlemaps/agent-skills), and for the WhatsApp agent to [HighLevel's connector](https://marketplace.gohighlevel.com/docs/other/mcp) and an [n8n template](https://n8n.io/workflows/7191-automating-whatsapp-replies-using-go-high-level-with-redis-and-anthropic/).
+For the website I also point you to [googlemaps/agent-skills](https://github.com/googlemaps/agent-skills), and for the WhatsApp agent to [HighLevel's connector](https://marketplace.gohighlevel.com/docs/other/mcp) and a ready-made [n8n workflow](https://n8n.io/workflows/7191-automating-whatsapp-replies-using-go-high-level-with-redis-and-anthropic/). n8n is the always-on tool that passes each WhatsApp message to Claude.
 
 ## Before you plan your weekend
 
@@ -73,7 +73,7 @@ Tested:
 - The ad search passes 26 automated tests against a stand-in for Meta.
 - The WhatsApp agent, the website builder and the ad engine were dry-run on made-up businesses, with traps planted in the data: fake "ignore your rules" messages, a customer asking for medical advice, an ad that tries to give orders.
 - The receptionist text and the morning brief text in the guide were dry-run the same way, on a made-up clinic and a made-up inbox.
-- Every official install line in the guide was checked against its official page on 21 Dec 2026. The Higgsfield and Netlify installs were run. The Instantly, Google and Fish Audio lines were read, not run.
+- Every official install line in the guide was checked against its official page on 21 Dec 2026. The Higgsfield install was run and Netlify's plugin was installed. The netlify.ai line and the Instantly, Google and Fish Audio lines were read, not run.
 
 The results, pass or fail, are in [`simulations/`](simulations/README.md).
 
@@ -81,6 +81,7 @@ Not tested:
 
 - Any real HighLevel, Meta, Instantly, Fish Audio, Higgsfield, Netlify or Google account.
 - The setup steps on each setup page, real reply speed and real costs.
+- Cold email, beyond reading Instantly's install lines.
 - How Fish Audio's own voice model follows the receptionist script. Only the wording was checked.
 
 Each setup page has a "Not confirmed yet" list.

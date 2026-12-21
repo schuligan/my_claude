@@ -246,3 +246,33 @@ test('a finished WhatsApp booking request alerts staff', () => {
   const checks = section(read(SKILLS, 'whatsapp-agent', 'SETUP.md'), 'Pass/fail checks');
   assert.match(checks, /booking request[^\n]*staff (task|notification)/i, 'the checklist must test that a booking request reaches staff');
 });
+
+// --- Change 003 review. The start menu is the first thing a viewer runs, so its promises are pinned.
+
+test('the start menu shows all six systems, keeps its safety lines and cites the right guide pages', () => {
+  const start = read(SKILLS, 'start', 'SKILL.md');
+  for (const name of ['WhatsApp agent', 'Maps link to website', 'Voice receptionist', 'Ad engine (EU ads only)', 'Cold email', 'Morning brief']) {
+    assert.ok(start.includes(`| ${name} |`), `the start table must have a row for "${name}"`);
+  }
+  assert.match(start, /Never ask them to paste a key/);
+  assert.match(start, /If they paste one anyway, do not use it or repeat it/);
+  assert.match(start, /do not improvise a setup/);
+  assert.match(start, /not been run on live accounts/);
+  assert.match(start, /Voice receptionist:[^\n]*Guide page 4\./);
+  assert.match(start, /Cold email:[^\n]*Guide page 6\./);
+  assert.match(start, /Morning brief:[^\n]*Guide page 7\./);
+  assert.match(start, /About US\$107/, 'the start menu must give a rough cost for the WhatsApp agent');
+  assert.match(start, /Higgsfield from US\$19/, 'the start menu must give a rough cost for the ad engine');
+});
+
+test('nothing claims cold email was dry-run, because it was only read', () => {
+  for (const file of [join(ROOT, 'README.md'), join(SKILLS, 'start', 'SKILL.md')]) {
+    const text = readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, /dry-ran everything|Each system was dry-run/i);
+    assert.match(text, /cold email[^.\n]*only read|only read[^.\n]*Instantly/i);
+  }
+});
+
+test('the guide is the full document, not a stub', () => {
+  assert.ok(statSync(join(ROOT, GUIDE)).size > 50000, 'the guide PDF is too small to be the real guide');
+});

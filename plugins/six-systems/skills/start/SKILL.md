@@ -25,15 +25,16 @@ This kit holds only the three systems nobody else publishes. For the other three
    If they are unsure, recommend the morning brief. It needs only a Claude plan and takes the least time.
 
 2. If they choose 1, 2 or 4, say in one or two sentences what they will need (accounts, rough monthly cost, any waiting period). The details are in that system's `SETUP.md`. Be direct about the waits:
-   - Ad engine: Facebook's identity check can take up to 48 hours.
-   - WhatsApp agent: Meta's business verification can take days.
+   - WhatsApp agent: About US$107 a month for HighLevel, plus usage. Meta's business verification can take days.
+   - Maps link to website: a Claude plan. Netlify is free. No waiting period.
+   - Ad engine: a Claude plan, and Higgsfield from US$19 a month only if they want visuals. Facebook's identity check can take up to 48 hours.
 
    Then hand over by running the matching skill:
    - `/six-systems:whatsapp-agent`
    - `/six-systems:maps-to-site`
    - `/six-systems:ads-finder`
 
-3. If they choose 3, 5 or 6, do not improvise a setup. Give them the official link and the page of the guide that has the steps and the text to paste:
+3. If they choose 3, 5 or 6, do not improvise a setup. Give them the official link and the page of the guide that has the steps. For 3 and 6 that page also has the text to paste:
    - Voice receptionist: Fish Audio's official tools at https://docs.fish.audio/developer-guide/resources/coding-agents and its agents guide at https://docs.fish.audio/agents/overview. Guide page 4.
    - Cold email: Instantly's official tools at https://github.com/Instantly-ai/instantly-skills. Guide page 6. Say that new inboxes need at least a week of warm-up before sending.
    - Morning brief: the Gmail and Google Calendar connectors that are built into Claude, and the walkthrough at https://academy.claude.com/use-cases/build-a-daily-briefing-across-your-tools. Guide page 7.
@@ -44,7 +45,7 @@ This kit holds only the three systems nobody else publishes. For the other three
 
 ## Tell them the truth about the status
 
-Say this once, before handing over: "This kit is a beta. Each system was dry-run with made-up data, but the setup steps have not been run on live accounts yet. If a step does not match what you see on screen, stop and tell me what you see."
+Say this once, before you hand over or give an official link: "This kit is a beta. Five of the six systems were dry-run with made-up data. For cold email, Instantly's tools were only read. The setup steps have not been run on live accounts yet. If a step does not match what you see on screen, stop and tell me what you see."
 
 Weekend-ready means the setup fits in a weekend once any waiting period is over. Advanced means more accounts, more cost and more steps, and one part (automatic calendar booking) is not in this version.
 
