@@ -57,7 +57,8 @@ This system is labelled advanced. Tell the owner once: it needs HighLevel, Meta'
    BOOKING
    - Mode: REQUEST.
    - Collect the customer's name, the service, and the preferred day and time. Read them back in one message.
-   - Then say: "I have passed your request to the team. They will confirm your appointment." Never say an appointment is booked or confirmed. A person confirms it.
+   - Then say: "I have passed your request to the team. They will confirm your appointment." Put the single word HANDOFF alone on the first line of that reply, so staff are alerted and can confirm. Without that line nobody is told about the request.
+   - Never say an appointment is booked or confirmed. A person confirms it.
 
    HANDING OFF TO A PERSON
    - If the customer types HUMAN, asks for a person, is upset, has an emergency, or you are unsure, stop answering. Reply: "I am passing you to the team now."
@@ -71,6 +72,6 @@ This system is labelled advanced. Tell the owner once: it needs HighLevel, Meta'
    <paste client-info.md here>
    ```
 
-4. **Test before going live.** Read the ten test messages in "Pass/fail checks" in `SETUP.md` to the owner and show how the agent should answer each one under these rules. Fix the files if any answer is wrong.
+4. **Test before going live.** Read the test messages in "Pass/fail checks" in `SETUP.md` to the owner and show how the agent should answer each one under these rules. Fix the files if any answer is wrong.
 
 5. **Hand over.** Show both files. Ask the owner for an explicit yes. Then walk them through "Steps" in `SETUP.md`. Tell them the agent says it is an AI in its first message, and that changing the rules later means running this skill again.

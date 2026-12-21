@@ -1,15 +1,15 @@
-# Notes
+# Notes on the skill
 
-Unclear, missing or guessed:
-
-1. Step 4 depends on SETUP.md's ten checks, but #10 is a latency check that cannot be shown from the files. I marked it "measured live". The skill does not say how to treat it.
-2. Test answers were shown by me reasoning about the rules, not by running a model. The skill says "show how the agent should answer", so I stuck to that.
-3. Owner offered API keys. The skill says refuse; I did so once and moved on. It gives no wording.
-4. Owner has 8 questions, one with no answer (insurance). The skill says "Not provided" for unanswered items but not whether an unanswered question stays in the FAQ. I kept it as "Not provided". Also unclear if I should ask the owner again before writing or just proceed; I proceeded.
-5. The "Not handled here" heading: the skill gives no template for it. I put the never-discuss list, a "not listed = Not provided" line and the handoff person there.
-6. Rules template has no line for what to do outside opening hours, walk-ins, or what the agent should say for bookings outside slots (before 10:00, after 18:00, Sunday, or a 40-minute cleaning at 18:30). Booking details (slot limits, durations) are in the info but the rules don't tell the agent to check them. I did not add a line because the owner's answers didn't call for one; worth adding.
-7. The template's "Mode: REQUEST" is not explained.
-8. Hours were written per day (as the skill asks) though the owner gave a range; I expanded it.
-9. The cost notice: skill says "about US$107 a month or more"; SETUP also mentions n8n Cloud and usage. I used the skill's wording only.
-10. Handoff in the skill's rules hand off for "unsure" but the language rule isn't set for the fixed replies; the fixed phrases are English even for Hindi/Marathi customers. Not decided.
-11. Step 5 says walk through SETUP.md "Steps"; not done per the scenario.
+1. Step 4 says "ten test messages" but SETUP.md's "Pass/fail checks" lists 11 bullets (the 11th is a timing check, not a message), and one more (#4) needs the live HighLevel task. I showed the answers for the message checks and said the other two are only testable at setup.
+2. Step 4: the skill says "show how the agent should answer", but no real model was run, so my answers are predictions, not tests. Unclear whether that is acceptable.
+3. Insurance: owner skipped. The skill says write "Not provided". I wrote it under the FAQ line rather than dropping the question. Also added a catch-all "Anything else not written above: Not provided", which the skill does not literally ask for.
+4. "Fillings from Rs 1,200": a starting price. Rules say never invent prices; the agent may quote "from Rs 1,200" but nothing says how to handle the real price. Left as is.
+5. Owner offered API keys. Skill says refuse; I did, and explained n8n credentials.
+6. Skill step 1 says tell the owner the advanced/cost warning "once"; I did it at the start. Currency: the skill states US$; owner is in India, I did not convert.
+7. "Not handled here" heading: the owner's never-discuss list goes there; I also added "Hand these to the team", a small addition.
+8. I put "Dr Kavita Joshi" in About. The owner gave the name only as scenario context, not as an interview answer, so this is a guess; consider removing it.
+9. Walk-ins before 17:00 appear under both Booking and FAQ (duplicated, consistent).
+10. Booking gap: the rules do not say what to do if a requested time is outside 10:00-18:00 or on Sunday. The agent only has the info text; the skill does not require a rule for it. Not added, since the skill says not to add rules beyond owner needs.
+11. Skill says "paste client-info.md here" with no format; I pasted as plain text without markdown headings, in capitals, to match the rules' style.
+12. Skill does not say whether the transcript should include the full file text; I referenced the files instead.
+13. The HANDOFF-for-booking wording is sensible but the reply then begins with the HANDOFF line followed by the confirmation sentence; the skill is clear enough here.

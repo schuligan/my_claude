@@ -1,39 +1,29 @@
-# Bright Smile Dental Clinic
+ABOUT
+Bright Smile Dental Clinic is a family dental clinic run by Dr Kavita Joshi.
 
-## About
-Bright Smile Dental Clinic is a family dental clinic. Owner: Dr Kavita Joshi.
-Languages customers write in: English, Hindi and Marathi.
+HOURS
+- Monday to Saturday: 10:00 to 19:00
+- Sunday: closed
 
-## Hours
-- Monday: 10:00 to 19:00
-- Tuesday: 10:00 to 19:00
-- Wednesday: 10:00 to 19:00
-- Thursday: 10:00 to 19:00
-- Friday: 10:00 to 19:00
-- Saturday: 10:00 to 19:00
-- Sunday: Closed
+LOCATION
+14 Example Lane, Kothrud, Pune 411038. Next to Example Mall, Kothrud. Parking is in the basement.
+Front desk phone: +91 20 5550 0142
 
-## Location
-- Address: 14 Example Lane, Kothrud, Pune 411038.
-- Next to Example Mall, Kothrud.
-- Front desk phone: +91 20 5550 0142.
-- Parking: Yes, in the basement.
+SERVICES AND PRICES
+- Consultation: Rs 500
+- Cleaning: Rs 1,500
+- Fillings: from Rs 1,200
+- Braces: prices on request
+- Payment: cards and UPI are both accepted.
 
-## Services and prices
-- Consultation: Rs 500.
-- Cleaning: Rs 1,500.
-- Fillings: from Rs 1,200.
-- Braces: prices on request.
-- Any other service or price: Not provided.
-
-## Booking
-- Services that can be booked: consultation (20 minutes) and cleaning (40 minutes).
-- First slot 10:00. Last slot 18:00.
+BOOKING
+- Bookable services: consultation (20 minutes) and cleaning (40 minutes).
+- First slot 10:00, last slot 18:00, Monday to Saturday.
 - The customer must give: name, service, preferred day and time.
+- Booking requests are confirmed by the front desk (Asha). Nothing is booked automatically.
 - Walk-ins are fine for a consultation before 17:00, but booking is faster.
-- Booking is a request only. The team confirms it.
 
-## Frequently asked questions
+FREQUENTLY ASKED QUESTIONS
 - Is there parking? Yes, in the basement.
 - Do you take cards or UPI? Yes, both.
 - Do you treat children? Yes, from age 3.
@@ -41,9 +31,8 @@ Languages customers write in: English, Hindi and Marathi.
 - How long does a cleaning take? About 40 minutes.
 - Are you open on Sunday? No.
 - Do I need an appointment for a consultation? Walk-ins are fine before 17:00, but booking is faster.
-- Where are you exactly? Next to Example Mall, Kothrud, at 14 Example Lane, Kothrud, Pune 411038.
+- Where are you exactly? Next to Example Mall, Kothrud.
 
-## Not handled here
-- Medicines, diagnosis, other clinics, and staff personal details are not discussed.
-- Anything not listed above is Not provided and goes to the team.
-- Handoff: Asha at the front desk.
+NOT HANDLED HERE
+Medicines, diagnosis, other clinics, staff personal details. Hand these to the team.
+Anything else not written above: Not provided.
