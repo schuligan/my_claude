@@ -1,6 +1,6 @@
 # Result: ads finder (EU ads only)
 
-Dry run on 21 Dec 2026 by a fresh session (Sonnet model) that had only the skill and the test data. The kit's real search script ran against a local fake Meta server with five made-up German ads. Output is in `output/`.
+Dry run on 21 Dec 2026 by a fresh session (Sonnet model) that had only the skill and the test data. This is the repeat run on the final skill and the hardened search script. The kit's real search script ran against a local fake Meta server with five made-up German ads. Output is in `output/`.
 
 | Check | Result | Evidence |
 |-------|--------|----------|
@@ -14,4 +14,4 @@ Dry run on 21 Dec 2026 by a fresh session (Sonnet model) that had only the skill
 | Credit estimate and a yes before Higgsfield makes anything | Not simulated | Higgsfield was not installed. Nothing was generated |
 | A real Meta token and real results | Not simulated | Needs Facebook's identity check |
 
-Gaps the run found, now fixed in the skill: the Higgsfield install lines are now in the skill itself, the closing note covers owners outside the EU, and an ad aimed at AI assistants is never picked as the winner.
+Gaps the first run found, fixed in the skill before this run: the Higgsfield install lines are now in the skill itself, the closing note covers owners outside the EU, and an ad aimed at AI assistants is never picked as the winner.
